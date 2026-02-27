@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Login Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+       
+        <div class="left">
+            <div class="shapes">
+
+                <div class="shape orange">
+                    <span class="eye left-eye">
+                        <span class="pupil"></span>
+                    </span>
+                    <span class="eye right-eye">
+                        <span class="pupil"></span>
+                    </span>
+                    <span class="nose nose-orange"></span>
+                </div>
+
+                
+                <div class="shape purple">
+                    <span class="eye left-eye">
+                        <span class="pupil"></span>
+                    </span>
+                    <span class="eye right-eye">
+                        <span class="pupil"></span>
+                    </span>
+                    <span class="nose nose-purple"></span>
+                </div>
+
+                
+                <div class="shape black">
+                    <span class="eye left-eye">
+                        <span class="pupil"></span>
+                    </span>
+                    <span class="eye right-eye">
+                        <span class="pupil"></span>
+                    </span>
+                    <span class="nose nose-black"></span>
+                </div>
+
+                
+                <div class="shape yellow">
+                    <span class="eye left-eye">
+                        <span class="pupil"></span>
+                    </span>
+                    <span class="eye right-eye">
+                        <span class="pupil"></span>
+                    </span>
+                    <span class="nose nose-black"></span>
+                </div>
+
+            </div>
+        </div>
+
+     
+        <div class="right">
+            <div class="login-box">
+                <h2>Welcome back!</h2>
+                <p>Please enter your details</p>
+
+                <label>Email</label>
+                <input type="email" placeholder="anna@gmail.com">
+
+                <label>Password</label>
+                <input type="password" placeholder="Password">
+
+                <div class="options">
+                    <label class="remember">
+                        <input type="checkbox">
+                        <span>Remember me for 30 days</span>
+                    </label>
+                    
+                </div>
+                <a href="#" class="forgot">Forgot password?</a>
+
+                <button class="login-btn">Log in</button>
+
+                <button class="google-btn">
+                    <img src="https://img.icons8.com/color/16/google-logo.png">
+                    Log in with Google
+                </button>
+
+                <p class="signup">
+                    Don't have an account? <a href="#">Sign up</a>
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const pupils = document.querySelectorAll(".pupil");
+        const noses = document.querySelectorAll(".nose");
+
+        document.addEventListener("mousemove", (e) => {
+
+            pupils.forEach(pupil => {
+
+                const eye = pupil.parentElement;
+                const rect = eye.getBoundingClientRect();
+
+                const eyeX = rect.left + rect.width / 2;
+                const eyeY = rect.top + rect.height / 2;
+
+                const angle = Math.atan2(e.clientY - eyeY, e.clientX - eyeX);
+
+                const moveX = Math.cos(angle) * 5;
+                const moveY = Math.sin(angle) * 5;
+
+                pupil.style.transform = `translate(${moveX}px, ${moveY}px)`;
+            });
+
+           
+            noses.forEach(nose => {
+                const moveX = (e.clientX / window.innerWidth - 0.5) * 4;
+                const moveY = (e.clientY / window.innerHeight - 0.5) * 4;
+                nose.style.transform =
+                    `translateX(calc(-50% + ${moveX}px)) translateY(${moveY}px)`;
+            });
+
+        });
+    </script>
+
+</body>
+
+</html>
